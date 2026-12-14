@@ -93,7 +93,7 @@ window.MEMBERS = {
         instagram: 'https://www.instagram.com/mr._.nethan',
         phone: ' +91 73387 33276'
       },
-       { name: 'Rtr. Manju Shri', role: 'Associate' }
+      // { name: 'Rtr. Manju Shri', role: 'Associate' }
     ]},
 
     { name: 'Professional service', avenue: 'a3', members: [
