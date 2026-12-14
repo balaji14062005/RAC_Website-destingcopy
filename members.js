@@ -58,12 +58,12 @@ window.MEMBERS = {
 
   teams: [
     { name: 'Club service', avenue: 'a1', members: [
-      { name: 'Rtr. Vidhya S', role: 'Director',
-        linkedin: 'https://www.linkedin.com/in/s-vidhya-thilaga-a0a657315',
-        instagram: 'https://www.instagram.com/vidhya_lovely_07',
-        phone: '+91 70923 73435' },
+      // { name: 'Rtr. Vidhya S', role: 'Director',
+      //   linkedin: 'https://www.linkedin.com/in/s-vidhya-thilaga-a0a657315',
+      //   instagram: 'https://www.instagram.com/vidhya_lovely_07',
+      //   phone: '+91 70923 73435' },
 
-      { name: 'Rtr. Harish', role: 'Associate' }
+      // { name: 'Rtr. Harish', role: 'Associate' }
     ]},
 
     { name: 'Community service', avenue: 'a2', members: [
