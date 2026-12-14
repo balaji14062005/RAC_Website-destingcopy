@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotaract Club of Agni College of Technology | Service Above Self</title>
+<meta name="description" content="Rotaract Club of Agni College of Technology, RID 3234: our story, 17 projects of 2026–27, and the people behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Golden-ratio type scale (base × 1.618): s0 · s1 · s2 · s3. Fluid base for every screen. */
+:root{
+  --phi:1.618;--u:clamp(1rem,.9rem + .35vw,1.25rem);--sm:calc(var(--u) / 1.272);
+  --s0:var(--u);--s1:calc(var(--s0) * var(--phi));--s2:calc(var(--s1) * var(--phi));--s3:calc(var(--s2) * var(--phi));
+  --deep:#0c1b3d;--blue:#0e387a;--paper:#f5f5f7;--text:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--cran:#d41367;--gold:#f7a81b;
+  --pad:clamp(18px,5vw,64px);--gap:clamp(12px,2vw,24px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:var(--s0);line-height:var(--phi);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.ch{padding-block:clamp(56px,9vw,140px)}
+.dark{background:var(--deep);color:#dbe3f3}.dark h2,.dark h3{color:#fff}.soft{background:var(--paper)}
+h2{font-size:var(--s2);max-width:12em}
+.lead{font-size:var(--s1);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--mute);margin-top:var(--s0);max-width:24em}
+.dark .lead{color:#aebbd6}
+.btn{display:inline-block;font-weight:800;padding:14px 28px;border-radius:999px;background:var(--cran);color:#fff}
+.btn.alt{background:rgba(255,255,255,.14);color:#fff}.btn.light{background:#fff;color:var(--deep)}
+.grid{display:grid;gap:var(--gap);margin-top:var(--s1)}
+
+/* Nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(12,27,61,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav .wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:var(--sm);letter-spacing:-.01em;line-height:1.1}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+#menu{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+#menu a{color:#dbe3f3;font-weight:600;font-size:var(--sm)}#menu a:hover{color:#fff}
+#menu .join{background:var(--cran);color:#fff;padding:8px 18px;border-radius:999px;font-weight:800}
+#burger{display:none;color:#fff;width:40px;height:40px;font-size:24px;text-align:center}
+@media(max-width:900px){
+  #burger{display:block}
+  #menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--pad) 18px;background:rgba(12,27,61,.97);display:none}
+  #menu.open{display:flex}#menu a{padding:12px 0;width:100%;font-size:var(--s0)}#menu .join{width:auto;margin-top:8px}
+  .brand span{max-width:15ch}
+}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-block:calc(56px + var(--s1)) var(--s1);background:radial-gradient(70% 60% at 90% 100%,rgba(212,19,103,.45),transparent 60%),radial-gradient(70% 60% at 0 0,rgba(14,56,122,.95),transparent 70%),var(--deep)}
+.hero .logo{width:calc(var(--s1) * 2);height:calc(var(--s1) * 2);border-radius:50%;object-fit:cover;margin-bottom:var(--s0);box-shadow:0 0 0 5px rgba(255,255,255,.14)}
+.hero .cap{display:block;font-weight:800;color:var(--gold);font-size:var(--sm);margin-bottom:var(--s0)}
+.hero h1{font-size:var(--s3);color:#fff;max-width:8em}
+.hero p{font-size:var(--s1);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:#c3cde3;margin-top:var(--s0);max-width:22em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s1)}
+.hero .wrap>*{opacity:0;transform:translateY(22px);animation:up 1s cubic-bezier(.16,.84,.44,1) forwards}
+.hero .wrap>:nth-child(2){animation-delay:.1s}.hero .wrap>:nth-child(3){animation-delay:.25s}.hero .wrap>:nth-child(4){animation-delay:.45s}.hero .wrap>:nth-child(5){animation-delay:.6s}
+@keyframes up{to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);padding-block:var(--s1)}
+.stats b{display:block;font-size:var(--s2);line-height:1;letter-spacing:-.04em;color:#fff}
+.stats span{font-size:var(--sm);line-height:1.35;color:#aebbd6}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* About */
+.story{font-size:var(--s1);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:22em}
+.story .w{color:#c9cdd6;transition:color .35s}.story .w.on{color:var(--text)}.story .w.on.k{color:var(--cran)}
+@media(min-width:900px){.story{font-size:var(--s2);line-height:1.1}}
+.cards3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.box{padding:var(--s1);border-radius:24px;background:var(--paper)}
+.box small{display:block;font-weight:800;color:var(--cran);font-size:var(--sm)}
+.box h3{font-size:var(--s1);margin:6px 0 8px}.box p{color:var(--mute);font-size:var(--sm);line-height:1.5}
+.dark .box{background:rgba(255,255,255,.07)}.dark .box p{color:#aebbd6}.dark .box small{color:var(--gold)}
+.mv{display:grid;gap:var(--s1) calc(var(--s1) * 1.618);margin-top:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mv h3{font-size:var(--s1);color:var(--gold);margin-bottom:8px}.mv p{color:#c3cde3;max-width:30em}
+
+/* Projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s1)}
+.filters button{padding:9px 20px;border-radius:999px;background:#fff;font-weight:800;font-size:var(--sm);border:1.5px solid var(--line)}
+.filters button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s;text-align:left}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(12,27,61,.35)}
+.card .ph{border-radius:0;aspect-ratio:16/10;border-width:0 0 1.5px}
+.card .in{padding:var(--s0) var(--s0) calc(var(--s0) * 1.2);display:flex;flex-direction:column;gap:4px;flex:1}
+.tag{font-weight:800;font-size:var(--sm);color:var(--cran)}
+.card h3{font-size:calc(var(--s1) * .85)}.card .fig{font-size:var(--sm);color:var(--mute);line-height:1.4}
+.card .more{margin-top:auto;padding-top:10px;font-weight:800;font-size:var(--sm);color:var(--blue)}
+.ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#eef1f7,#eef1f7 10px,#e6eaf3 10px,#e6eaf3 20px);border:1.5px dashed #b5bfd6}
+.ph figcaption{font-weight:800;font-size:var(--sm);color:var(--blue);text-align:center;padding:6px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.ok{border:0;background:#000}.ph.ok figcaption{display:none}
+.ph.logo{aspect-ratio:3/1;background:#fff;border-color:#c9d1e3}.ph.logo img{object-fit:contain;padding:10px}
+
+/* Detail pop-up */
+dialog{border:0;padding:0;margin:auto;width:min(820px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:28px;background:#fff;color:var(--text)}
+dialog::backdrop{background:rgba(8,14,32,.7);backdrop-filter:blur(6px)}
+.dlg{padding:calc(var(--s1) * 1.1) var(--pad) var(--s1)}
+.x{position:sticky;top:0;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;background:var(--paper);font-size:22px;text-align:center;line-height:44px;z-index:2}
+.dlg time{font-weight:800;font-size:var(--sm);color:var(--blue)}
+.dlg h3{font-size:var(--s2);margin:4px 0 var(--s0)}
+.dlg>p{max-width:36em}
+.dl{margin-top:var(--s1)}
+.dl div{display:grid;gap:2px;padding-block:12px;border-top:1px solid var(--line)}
+.dl dt{font-weight:800;font-size:var(--sm);color:var(--cran)}.dl dd{max-width:36em}
+@media(min-width:620px){.dl div{grid-template-columns:1fr 1.618fr;gap:var(--s0)}}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:var(--s1)}
+@media(max-width:620px){dialog{width:100%;max-height:100dvh;height:100dvh;border-radius:0}}
+
+/* Avenues, gallery, team */
+.gal{grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:8px}
+.team{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.core b{display:block;font-size:var(--s0);line-height:1.2}.core span{font-size:var(--sm);color:var(--cran);font-weight:600}
+.box.t h3{font-size:var(--s0);margin:0 0 4px}.box.t p{margin:0}
+.steps{counter-reset:s}.steps .box::before{counter-increment:s;content:"Step 0" counter(s);font-weight:800;font-size:var(--sm);color:var(--gold)}
+.reach{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.reach h3{font-size:var(--s0);color:var(--gold);letter-spacing:-.01em}.reach a{color:#dbe3f3}
+
+/* Parent + footer */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;margin-top:var(--s0)}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
+footer{background:var(--deep);color:#8f9dbb;padding:clamp(48px,8vw,112px) 0 calc(var(--s1) + env(safe-area-inset-bottom))}
+footer h2{font-size:var(--s3);color:#fff;max-width:6em}
+footer .sub{font-size:var(--s1);font-weight:800;letter-spacing:-.03em;color:var(--gold);margin-top:var(--s0)}
+footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:1.5}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .wrap>*{animation:none;opacity:1;transform:none}.story .w,.card{transition:none}}
+/* Contact: stop long email overlapping phone */
+.reach{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.reach>*{min-width:0}.reach a{overflow-wrap:anywhere}
+.follow{grid-column:1/-1}.follow p{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.follow a{padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700}
+/* Avenue colours (Rotary palette) */
+.a1{--av:#f7a81b;--on:#1d1d1f}.a2{--av:#d41367;--on:#fff}.a3{--av:#17458f;--on:#fff}.a4{--av:#901f93;--on:#fff}
+.box.av{background:var(--av)}.box.av,.box.av *{color:var(--on)}
+.tname{font-size:var(--s1);margin-top:var(--s1);padding-left:12px;border-left:6px solid var(--av,var(--gold))}
+.tname+.grid{margin-top:var(--s0)}
+/* Brick-wall gallery */
+.wall{margin-top:var(--s1);overflow:hidden;display:grid;gap:8px}
+.track{display:flex;width:max-content;animation:slide 60s linear infinite}
+.row:nth-child(2) .track{animation-direction:reverse}
+.wall .ph{width:clamp(160px,24vw,280px);margin-right:8px;flex:none}
+.row:nth-child(2) .ph:first-child{margin-left:0}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.row:nth-child(2){position:relative;left:calc(clamp(160px,24vw,280px) / -2);width:calc(100% + clamp(160px,24vw,280px))}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.row{overflow-x:auto}}
+/* Story, card logos, group photo frame */
+.story,.story .w{font-weight:900}.story .w,.story .w.on{color:var(--text)}.story .w.k,.story .w.on.k{color:var(--cran)}
+.clogo{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;margin:var(--s0) auto 0}
+/* Parent logos shown whole */
+.ph.logo{aspect-ratio:1;border:0;background:#fff}.ph.logo img{object-fit:contain;padding:12px}
+/* Group photo behind the home section, light blue fade */
+.hero{background:linear-gradient(90deg,rgba(12,27,61,.7),rgba(12,27,61,.35) 60%,rgba(12,27,61,.15)),url("Images/Grouppic.jpg") center/cover no-repeat,url("Images/Grouppic.jpeg") center/cover no-repeat,var(--deep)}
+.hero h1,.hero p,.hero .cap,.hero .stats{text-shadow:0 2px 12px rgba(0,0,0,.75)}
+
+/* ===== Enhancements: clear photos on every screen, frame, member cards, lightbox ===== */
+.wall{--tile:clamp(220px,28vw,320px)}
+.wall .ph{width:var(--tile)}
+.row:nth-child(2){left:calc(var(--tile) / -2);width:calc(100% + var(--tile))}
+.card .ph img,.wall .ph img{object-position:center 30%}
+@media(max-width:620px){.card .ph{aspect-ratio:4/3}}
+/* Pop-up photos keep their natural shape (never cropped) */
+.shots{display:block;columns:200px 2;column-gap:10px}
+.shots .ph{display:block;aspect-ratio:auto;margin:0 0 10px;break-inside:avoid;border-radius:12px}
+.shots .ph:not(.ok){display:flex;aspect-ratio:4/3}
+.shots .ph.ok{background:none}
+.shots .ph img{position:static;width:100%;height:auto;object-fit:contain}
+.shots .ph.ok,.wall .ph.ok{cursor:zoom-in}
+/* Group photo picture frame */
+.frame{position:relative;width:fit-content;max-width:min(100%,1000px);margin:0 auto var(--s2);padding:clamp(10px,2.6vw,28px);border:0;border-radius:10px;background:linear-gradient(135deg,#17458f,#0c1b3d 55%,#0e387a);box-shadow:0 30px 60px -28px rgba(12,27,61,.7),inset 0 0 0 1px rgba(255,255,255,.18)}
+.frame::before{content:"";position:absolute;inset:clamp(5px,1.3vw,13px);border:2px solid var(--gold);border-radius:4px;pointer-events:none}
+.frame .mat{background:#fff;padding:clamp(6px,1.6vw,18px);box-shadow:inset 0 0 0 1px var(--line),inset 0 4px 14px rgba(0,0,0,.12);cursor:zoom-in}
+.frame img{display:block;max-width:100%;height:auto;margin:0 auto}
+.frame figcaption{margin-top:clamp(8px,1.6vw,16px);text-align:center;color:var(--gold);font-weight:800;font-size:var(--sm);letter-spacing:.14em;text-transform:uppercase}
+/* Member cards */
+.people{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.mem{display:flex;flex-direction:column;padding:12px 12px 14px;border-radius:22px;background:#fff;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s}
+.mem:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(12,27,61,.35)}
+.mem .ph,.mem .pp{width:100%;aspect-ratio:4/5;border-radius:16px;margin-bottom:12px}
+.mem .ph img{object-position:center 20%}
+.mem .pp{display:flex;align-items:center;justify-content:center;font-size:var(--s2);font-weight:800;color:#fff;letter-spacing:-.03em;background:linear-gradient(135deg,var(--blue),var(--cran))}
+.mem b{font-size:var(--s0);line-height:1.2}
+.mem .role{font-size:var(--sm);font-weight:800;color:var(--cran)}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px;min-height:56px}
+.soc a,.soc i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--deep);font:800 13px/1 var(--font)}
+.soc a:hover{background:var(--deep);color:#fff}
+.soc i{opacity:.4;background:none;border:1.5px dashed var(--line);font-style:normal}
+/* Full-screen photo viewer */
+#lb{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;background:#050914;color:#fff;overflow:hidden}
+#lb[open]{display:flex;align-items:center;justify-content:center}
+#lb::backdrop{background:#000}
+#lb img{max-width:100%;max-height:100dvh;width:auto;height:auto;object-fit:contain;padding:max(64px,env(safe-area-inset-top)) 12px max(56px,env(safe-area-inset-bottom))}
+.lx,.ln{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:48px;text-align:center}
+.lx{top:max(12px,env(safe-area-inset-top));right:12px}
+.ln{top:50%;margin-top:-24px}.lp{left:10px}.lq{right:10px}
+#lb.one .ln{display:none}
+.lcap{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding:0 70px;text-align:center;font-size:var(--sm);color:#c3cde3}
+/* Members without a photo keep the initials look */
+.mem .ph:not(.ok){background:linear-gradient(135deg,var(--blue),var(--cran));border:0}
+.mem .ph:not(.ok) figcaption{color:#fff;font-size:var(--s2);font-weight:800}
+/* ===== Mobile: medium-size text and tighter layout (phones only) ===== */
+@media(max-width:620px){
+  :root{--s1:1.25rem;--s2:1.75rem;--s3:2.5rem;--sm:.85rem;--gap:12px}
+  body{line-height:1.55}
+  .ch{padding-block:44px}
+  h2{max-width:none}
+  .lead{line-height:1.35}
+  .story{font-size:1.3rem;line-height:1.2}
+  .hero h1{max-width:9em}
+  .hero .logo{width:56px;height:56px}
+  .btn{padding:12px 22px}
+  .box{padding:18px;border-radius:20px}
+  .box h3{font-size:1.1rem}
+  .card .in{padding:14px}
+  .card h3{font-size:1.05rem}
+  .people{grid-template-columns:repeat(2,1fr);gap:10px}
+  .mem{padding:8px 8px 12px;border-radius:18px}
+  .mem .ph,.mem .pp{border-radius:12px;margin-bottom:8px}
+  .mem b{font-size:.92rem}
+  .mem .role{font-size:.78rem}
+  .soc{gap:6px;padding-top:8px;min-height:0}
+  .soc a,.soc i{width:32px;height:32px}
+  .tname{font-size:1.15rem}
+  .wall{--tile:190px}
+}
+/* ===== Wide screens: use the full width instead of a narrow centred column ===== */
+@media(min-width:900px){
+  :root{--pad:clamp(24px,4vw,80px)}
+  .wrap{max-width:1760px}
+  h2{max-width:18em}
+  .lead{max-width:38em}
+  .story{max-width:34em}
+  .mv p{max-width:44em}
+  .cards3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+  .people{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+}
+/* ===== Wide screens (laptop and up): use the full width, no empty side bands ===== */
+@media(min-width:900px){
+  .wrap{max-width:1760px;padding-inline:clamp(32px,5vw,96px)}
+  .ch{padding-block:clamp(48px,6vw,96px)}
+  h2{max-width:none}
+  .story{max-width:none}
+  .lead{max-width:44em}
+  .hero h1{max-width:none}
+  .hero p{max-width:34em}
+  .mv p{max-width:none}
+  .mv{gap:var(--s1) clamp(40px,6vw,120px)}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+  .people{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+  .dl dd,.dlg>p{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#home"><img src="rotaract-logo.jpg" alt=""><span>Rotaract Club of Agni College of Technology</span></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <div id="menu">
+    <a href="#about">About</a><a href="#avenues">Avenues</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a class="join" href="#joinus">Join us</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="hero dark" id="home"><div class="wrap">
+  <img class="logo" src="rotaract-logo.jpg" alt="Club logo">
+  <span class="cap">Rotaract Club of Agni College of Technology · RID 3234 · 2026–27</span>
+  <h1>Young people. Real work.</h1>
+  <p>Service Above Self, with <span id="st-hero">17</span> projects and counting across Chennai.</p>
+  <div class="cta"><a class="btn" href="#projects">Explore our projects</a><a class="btn alt" href="#joinus">Join us</a></div>
+  <ul class="stats">
+    <li><b id="st-all">17</b><span>projects completed</span></li><li><b id="st-split">11 + 6</b><span>organised, and joined or co-hosted</span></li>
+    <li><b>2,800</b><span>students screened (approx.)</span></li><li><b>1,700</b><span>participants at FIZZ</span></li>
+  </ul>
+</div></header>
+
+<section class="ch" id="about"><div class="wrap">
+  <p class="story" id="lit">It began on 12 July 2026 in Rotaract District 3234, at an orientation with six other clubs. By 29 November we had run or joined 17 projects. We screened about 2,800 students, stood with twelve clubs at a blood drive, and took Diwali gifts to five care homes.</p>
+  <div class="grid cards3" style="margin-top:var(--s2)">
+    <div class="box"><small>Rotaract club</small><h3>Rotaract Club of Agni College of Technology</h3><p>Chartered in 2026. Students who turn evenings and weekends into service, learning and fellowship.</p><img class="clogo" src="Images/rotaract-%20RAC%20logo.jpg" alt="Our club logo"></div>
+    <div class="box"><small>Parent club</small><h3>Rotary Club of Chennai Legends</h3><p>Our sponsor and mentor, present at our orientations, our projects and our meetings.</p><img class="clogo" src="Images/club of chennai legends.jpg" alt="Chennai Legends logo"></div>
+    <div class="box"><small>Our district</small><h3>Rotaract District 3234</h3><p>Group 4. We build projects alongside clubs from across the district.</p><img class="clogo" src="Images/Rotaract%20District%203234%20logo.jpg" alt="Rotaract District 3234 logo"></div>
+  </div>
+</div></section>
+
+<section class="ch dark"><div class="wrap">
+  <h2>Fellowship with a job to do.</h2>
+  <div class="mv">
+    <div><h3>Our mission</h3><p>To empower the students of Agni College of Technology to become visionary leaders through impactful community service, professional development, and unwavering fellowship.</p></div>
+    <div><h3>Our vision</h3><p>To foster a dynamic campus culture where every Agni student evolves into a responsible global citizen, leading sustainable initiatives that create lasting positive change.</p></div>
+  </div>
+</div></section>
+
+<section class="ch" id="avenues"><div class="wrap">
+  <h2>Four ways we create change.</h2>
+  <div class="grid cards3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+    <div class="box av a1"><small>Avenue 1</small><h3>Club service</h3><p>Keeping the club strong: orientations, installations and the fellowship that holds us together.</p></div>
+    <div class="box av a2"><small>Avenue 2</small><h3>Community service</h3><p>Blood drives, medical screening, Diwali visits and campus drives that give back.</p></div>
+    <div class="box av a3"><small>Avenue 3</small><h3>Professional service</h3><p>Workshops on networking, freelancing and the skills that carry past college.</p></div>
+    <div class="box av a4"><small>Avenue 4</small><h3>International service</h3><p>Friendships and joint work with Rotaractors beyond our own district.</p></div>
+  </div>
+</div></section>
+
+<section class="ch soft" id="projects"><div class="wrap">
+  <h2>Work that moves the needle.</h2>
+  <p class="lead">Tap any project to see who ran it, who hosted it and what it achieved.</p>
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All 17</button><button data-f="org" aria-pressed="false">Organised by us 11</button><button data-f="join" aria-pressed="false">Joined or co-hosted 6</button>
+  </div>
+  <div class="grid pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="ch" id="gallery"><div class="wrap">
+  <h2>Moments that inspire.</h2>
+  <div class="wall" id="gal"></div>
+</div></section>
+
+<section class="ch soft" id="team"><div class="wrap">
+    <h2>The people behind the impact.</h2>
+  <h3 class="tname">Executive board</h3><div class="grid people" id="lead"></div>
+  <div id="teams"></div>
+</div></section>
+
+<section class="ch dark" id="joinus"><div class="wrap">
+  <h2>Be part of the change.</h2>
+  <p class="lead">Three steps from curious to Rotaractor.</p>
+  <div class="grid cards3 steps">
+    <div class="box"><h3>Meet the club</h3><p>Join a Wednesday 7 PM meeting or turn up to a project.</p></div>
+    <div class="box"><h3>Say yes</h3><p>Pick a team and a weekend project that fits you.</p></div>
+    <div class="box"><h3>Get inducted</h3><p>Inductions run in February and September.</p></div>
+  </div>
+  <div class="grid reach" style="margin-top:var(--s2)">
+    <div><h3>Address</h3><p>Agni College of Technology, Old Mahabalipuram Road, Thazhambur, Chennai 600130</p></div>
+    <div><h3>Email</h3><a href="mailto:rotaractclubofact@gmail.com">rotaractclubofact@gmail.com</a></div>
+    <div><h3>Phone</h3><a href="tel:+916374296043">+91 63742 96043</a><br><a href="tel:+919344531196">+91 93445 31196</a></div>
+    <div class="follow"><h3>Follow us</h3><p><a href="https://youtube.com/@rac_agni?si=45JTN0UtlBCBoh5s" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/rac_agni?evlk=MXYxY28xeDI0aWpuaQ==" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Fd9uUyWUp/" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/rac_agni" target="_blank" rel="noopener">X (Twitter)</a><a href="https://www.threads.com/@rac_agni" target="_blank" rel="noopener">Threads</a></p></div>
+  </div>
+  <p style="margin-top:var(--s1)"><a class="btn light" href="mailto:rotaractclubofact@gmail.com?subject=I%20want%20to%20join%20Rotaract%20ACT">Apply by email</a></p>
+</div></section>
+</main>
+
+<section class="ch soft"><div class="wrap">
+  <h2 style="font-size:var(--s1)">Our parent club: Rotary Club of Chennai Legends.</h2>
+  <img src="Images/club of chennai legends.jpg" alt="Chennai Legends logo" style="display:block;width:100%;max-width:360px;margin:var(--s0) auto 0;background:#fff">
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <h2>Service Above Self.</h2><p class="sub">Create Lasting Impact.</p>
+    <small>© 2026 Rotaract Club of Agni College of Technology · Sponsored by the Rotary Club of Chennai Legends · Rotary International District 3234</small>
+    <small>Page developed by Rtr.Balaji, Rtr. Rtr. Aaruhya Kumar, Rtr. Rahav S</small>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Photo viewer"><button class="lx" data-c aria-label="Close">×</button><button class="ln lp" data-p aria-label="Previous photo">‹</button><img alt=""><button class="ln lq" data-n aria-label="Next photo">›</button><p class="lcap"></p></dialog>
+<dialog id="dlg" aria-label="Project details"></dialog>
+
+<script src="events.js"></script>
+<script src="members.js"></script>
+<script>
+(function(){
+var US='Rotaract Club of Agni College of Technology';
+var P=[],F={};
+
+function shot(k,n,alt){var h=n&&n.indexOf('.')>0;return slot(n?(h?n.split('.')[0]:n):k,alt,'',h?'Images/'+n:'')}
+/* Events are listed in events.js */
+(window.EVENTS||[]).forEach(function(e){P.push([e.id,e.title,e.date,e.month,e.tag,e.role||'Organiser',e.by,e.hosts,e.impact,e.about]);
+ var f=e.photos||[];if(typeof f==='number'){var a=[];for(var q=1;q<=f;q++)a.push(e.id+'_'+q);f=a}F[e.id]=f});
+function slot(k,alt,x,src){return '<figure class="ph'+(x||'')+'" data-key="'+k+'" data-alt="'+alt+'"'+(src?' data-src="'+src+'"':'')+'><figcaption>'+k+'</figcaption></figure>'}
+function load(f){
+  if(f.dataset.done)return;f.dataset.done=1;
+  var k=f.dataset.key,c=[];
+  if(f.dataset.names){f.dataset.names.split('|').forEach(function(nm){['jpg','jpeg','png','webp','JPG','JPEG','PNG'].forEach(function(x){c.push(encodeURI('Images/members/'+nm+'.'+x))})})}
+  else if(f.dataset.src)c.push(encodeURI(f.dataset.src));
+  else ['jpg','jpeg','JPG','JPEG','png','PNG','webp'].forEach(function(x){c.push('Images/'+k+'.'+x)});
+  (function t(i){if(i>=c.length)return;var im=new Image();im.onload=function(){im.alt=f.dataset.alt;f.classList.add('ok');f.insertBefore(im,f.firstChild)};im.onerror=function(){t(i+1)};im.src=c[i]})(0);
+}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){load(x.target);io.unobserve(x.target)}})},{rootMargin:'400px'}):null;
+function watch(r){r.querySelectorAll('.ph').forEach(function(f){io?io.observe(f):load(f)})}
+
+/* Project cards */
+var g=document.getElementById('pgrid');
+g.innerHTML=P.map(function(p,i){
+  return '<button class="card" data-i="'+i+'" data-t="'+(p[5]==='Organiser'?'org':'join')+'">'+shot(p[0],F[p[0]].filter(function(n){return n!=='aran_1.jpg'&&n!=='aran_2.jpg'})[0],p[1])+
+  '<span class="in"><span class="tag">'+p[4]+'</span><h3>'+p[1]+'</h3><span class="fig">'+p[2]+' · '+p[5]+'</span><span class="more">View details →</span></span></button>';
+}).join('');
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  g.querySelectorAll('.card').forEach(function(c){c.hidden=b.dataset.f!=='all'&&c.dataset.t!==b.dataset.f});
+});
+
+/* Detail pop-up */
+var d=document.getElementById('dlg');
+g.addEventListener('click',function(e){
+  var c=e.target.closest('.card');if(!c)return;
+  var p=P[c.dataset.i],s=F[p[0]].map(function(n){return shot(p[0],n,p[1])}).join('')||'<p>Photos coming soon.</p>';
+  d.innerHTML='<button class="x" aria-label="Close" data-x>×</button><div class="dlg"><time>'+p[2]+' · '+p[4]+'</time><h3>'+p[1]+'</h3><p>'+p[9]+'</p>'+
+  '<dl class="dl"><div><dt>Organised by</dt><dd>'+p[6]+'</dd></div><div><dt>Our club’s role</dt><dd>'+p[5]+'</dd></div><div><dt>Hosts and partners</dt><dd>'+p[7]+'</dd></div><div><dt>Impact created</dt><dd>'+p[8]+'</dd></div></dl>'+
+  '<div class="shots">'+s+'</div></div>';
+  d.querySelectorAll('.ph').forEach(load);
+  d.showModal();d.scrollTop=0;document.body.classList.add('lock');
+});
+d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-x'))d.close()});
+d.addEventListener('close',function(){document.body.classList.remove('lock')});
+
+/* Gallery, parent club */
+var n=[];for(var i=1;i<=15;i++)n.push(i);
+for(i=14;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=n[i];n[i]=n[j];n[j]=x}
+var wall=document.getElementById('gal');
+wall.innerHTML=[0,1,2].map(function(r){var h=n.slice(r*5,r*5+5).map(function(v){return slot('gallery_'+v,'Club moment')}).join('');return '<div class="row"><div class="track">'+h+h+h+h+'</div></div>'}).join('');
+wall.querySelectorAll('.ph').forEach(load);
+
+/* ===================== TEAM (data lives in members.js) =====================
+   To add, remove or change a member, edit members.js only. Nothing here needs to change. */
+var MB=window.MEMBERS||{board:[],teams:[]};
+var SHOW_EMPTY_LINKS=MB.showEmptyLinks!==false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">';
+var SOC=[['linkedin','LinkedIn','in'],['instagram','Instagram',SVG+'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'],['email','Email',SVG+'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],['phone','Phone',SVG+'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'],['x','X','X'],['github','GitHub','GH'],['facebook','Facebook','f'],['youtube','YouTube','YT'],['whatsapp','WhatsApp','WA'],['website','Website',SVG+'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>']];
+function slug(n){return String(n||'').replace(/^Rtr\.\s*/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function names(n){var a=String(n||'').trim(),b=a.replace(/^Rtr\.\s*/i,''),sc=b.charAt(0).toUpperCase()+b.slice(1).toLowerCase(),l=[a,'Rtr. '+sc,'Rtr. '+b.replace(/\s+/g,'_'),'Rtr. '+b.toUpperCase(),'Rtr.'+b,b,slug(a),a.toLowerCase()],o=[];l.forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o.join('|')}
+function card(m){
+ var name=esc(m.name);
+ var ini=String(m.name||'').replace(/^Rtr\.\s*/,'').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();
+ var pic=m.img
+ ?'<figure class="ph pro" data-key="'+esc(ini)+'" data-alt="'+name+'" data-src="Images/'+esc(m.img)+'"><figcaption>'+esc(ini)+'</figcaption></figure>'
+ :'<figure class="ph pro" data-key="'+esc(ini)+'" data-names="'+esc(names(m.name))+'" data-alt="'+name+'"><figcaption>'+esc(ini)+'</figcaption></figure>';
+ var soc=SOC.map(function(k){var v=m[k[0]];
+  if(!v)return SHOW_EMPTY_LINKS?'<i title="'+k[1]+'" aria-hidden="true">'+k[2]+'</i>':'';
+  var h=k[0]==='email'&&v.indexOf('mailto:')!==0?'mailto:'+v:k[0]==='phone'&&v.indexOf('tel:')!==0?'tel:'+String(v).replace(/[^\d+]/g,''):v;
+  return '<a href="'+esc(h)+'"'+(k[0]==='email'||k[0]==='phone'?'':' target="_blank" rel="noopener"')+' aria-label="'+k[1]+': '+name+'">'+k[2]+'</a>'}).join('');
+ return '<article class="mem">'+pic+'<b>'+name+'</b><span class="role">'+esc(m.role)+'</span><div class="soc">'+soc+'</div></article>'}
+document.getElementById('lead').innerHTML=(MB.board||[]).map(card).join('');
+document.getElementById('teams').innerHTML=(MB.teams||[]).map(function(t){return '<h3 class="tname '+esc(t.avenue)+'">'+esc(t.name)+'</h3><div class="grid people">'+(t.members||[]).map(card).join('')+'</div>'}).join('');
+
+/* Project counts update automatically */
+var nOrg=P.filter(function(p){return p[5]==='Organiser'}).length,nJoin=P.length-nOrg;
+document.getElementById('st-hero').textContent=P.length;
+document.getElementById('st-all').textContent=P.length;
+document.getElementById('st-split').textContent=nOrg+' + '+nJoin;
+var fb=document.querySelectorAll('#filters button');
+fb[0].textContent='All '+P.length;fb[1].textContent='Organised by us '+nOrg;fb[2].textContent='Joined or co-hosted '+nJoin;
+
+/* Full-screen photo viewer (tap any photo; arrows, swipe and Esc work) */
+var lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.lcap'),ls=[],lx=0,tx=0;
+function lshow(){var s=ls[lx];li.src=s.currentSrc||s.src;li.alt=s.alt||'';lc.textContent=(s.alt||'')+(ls.length>1?' · '+(lx+1)+' / '+ls.length:'');lb.classList.toggle('one',ls.length<2)}
+function lopen(list,from){ls=list;lx=Math.max(0,from);lshow();if(!lb.open){lb.showModal();document.body.classList.add('lock')}}
+function lstep(k){if(ls.length>1){lx=(lx+k+ls.length)%ls.length;lshow()}}
+document.addEventListener('click',function(e){
+ var fr=e.target.closest('.frame .mat');
+ if(fr){var im=fr.querySelector('img');if(im)lopen([im],0);return}
+ var f=e.target.closest('#gal .ph.ok,.shots .ph.ok');if(!f)return;
+ var seen={},list=[];
+ [].forEach.call(f.closest('#gal,.shots').querySelectorAll('.ph.ok img'),function(p){if(!seen[p.src]){seen[p.src]=1;list.push(p)}});
+ lopen(list,list.map(function(p){return p.src}).indexOf(f.querySelector('img').src));
+});
+lb.addEventListener('click',function(e){var t=e.target;if(t===lb||t.hasAttribute('data-c'))lb.close();else if(t.hasAttribute('data-p'))lstep(-1);else if(t.hasAttribute('data-n'))lstep(1)});
+lb.addEventListener('close',function(){if(!d.open)document.body.classList.remove('lock')});
+addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowRight')lstep(1);if(e.key==='ArrowLeft')lstep(-1)});
+lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)lstep(dx<0?1:-1)},{passive:true});
+watch(document);
+
+/* Menu */
+var m=document.getElementById('menu'),bg=document.getElementById('burger');
+bg.addEventListener('click',function(){bg.setAttribute('aria-expanded',m.classList.toggle('open'))});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+/* Scroll-lit story */
+var el=document.getElementById('lit'),keys=['3234,','useful.','2,800','twelve','five'];
+var sp=el.textContent.trim().split(/\s+/).map(function(t){var s=document.createElement('span');s.className='w'+(keys.indexOf(t)>-1?' k':'');s.textContent=t;return s});
+el.textContent='';sp.forEach(function(s){el.appendChild(s);el.appendChild(document.createTextNode(' '))});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(){var r=el.getBoundingClientRect(),vh=innerHeight,p=rm?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.25))),n=Math.round(p*sp.length);sp.forEach(function(s,i){s.classList.toggle('on',i<n)})}
+addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+})();
+</script>
+</body>
+</html>
