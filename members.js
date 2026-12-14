@@ -114,11 +114,11 @@ window.MEMBERS = {
         
       // { name: 'Rtr. Mukesh', role: 'Director' },
         
-      { name: 'Rtr. Kanha Muduli', role: 'Associate',
-        linkedin: 'https://www.linkedin.com/in/kanha-muduli-219822374/',
-        instagram: 'https://www.instagram.com/grey_._11',
-        phone: '+91  86106 24369'
-      }
+      // { name: 'Rtr. Kanha Muduli', role: 'Associate',
+      //   linkedin: 'https://www.linkedin.com/in/kanha-muduli-219822374/',
+      //   instagram: 'https://www.instagram.com/grey_._11',
+      //   phone: '+91  86106 24369'
+      // }
     ]},
 
     { name: 'Creative team', avenue: '', members: [
