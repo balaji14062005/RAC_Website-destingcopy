@@ -30,10 +30,10 @@ window.MEMBERS = {
       instagram: 'https://www.instagram.com/justt.aru_022',
       phone: '+91 93445 31196' },
 
-    { name: 'Rtr. Sadhana M', role: 'Joint Secretary',
-      linkedin: 'https://www.linkedin.com/in/sadhana-murugan-ab2247326',
-      instagram: 'https://www.instagram.com/sadhh__1011',
-      phone: '+91 73056 72556' },
+    // { name: 'Rtr. Sadhana M', role: 'Joint Secretary',
+    //   linkedin: 'https://www.linkedin.com/in/sadhana-murugan-ab2247326',
+    //   instagram: 'https://www.instagram.com/sadhh__1011',
+    //   phone: '+91 73056 72556' },
 
     { name: 'Rtr. Rahav S', role: 'PRO',
       img: 'members/Rtr. Rahav.jpg',
@@ -53,10 +53,10 @@ window.MEMBERS = {
       instagram: 'https://www.instagram.com/_vishnu._.24',
       phone: '+91 63929 19650' },
 
-    { name: 'Rtr. Santhosh', role: 'Deputy Sergeant-at-Arms',
-      linkedin: 'https://www.linkedin.com/in/santhosh-kumar-748098328',
-      phone: '+91 63798 96007'
-    },
+    // { name: 'Rtr. Santhosh', role: 'Deputy Sergeant-at-Arms',
+    //   linkedin: 'https://www.linkedin.com/in/santhosh-kumar-748098328',
+    //   phone: '+91 63798 96007'
+    // },
 
      { name: 'Rtr. Mahalakshmi A', role: 'Treasurer',
       img: "Rtr. Mahalakshmi.A.png",
@@ -83,7 +83,7 @@ window.MEMBERS = {
         instagram: 'https://www.instagram.com/nonpareil.era',
         phone: '+91 93424 47697' },
 
-      { name: 'Rtr. Sherin Gritto', role: 'Associate' }
+      // { name: 'Rtr. Sherin Gritto', role: 'Associate' }
     ]},
 
     { name: 'International service', avenue: 'a4', members: [
@@ -94,7 +94,7 @@ window.MEMBERS = {
         phone: ' +91 73387 33276'
       },
 
-      { name: 'Rtr. Manju Shri', role: 'Associate' }
+      // { name: 'Rtr. Manju Shri', role: 'Associate' }
     ]},
 
     { name: 'Professional service', avenue: 'a3', members: [
@@ -111,8 +111,8 @@ window.MEMBERS = {
         phone: '+919618347008' }
     ]},
 
-    { name: 'Blood bank', avenue: '', members: [
-      { name: 'Rtr. Mukesh', role: 'Director' },
+    // { name: 'Blood bank', avenue: '', members: [
+    //   { name: 'Rtr. Mukesh', role: 'Director' },
 
       { name: 'Rtr. Kanha Muduli', role: 'Associate',
         linkedin: 'https://www.linkedin.com/in/kanha-muduli-219822374/',
@@ -135,14 +135,14 @@ window.MEMBERS = {
         phone: '+91 63811 64924' }
     ]},
 
-    { name: 'Editorial team', avenue: '', members: [
-      { name: 'Rtr. Tamizharasu K', role: 'Director' },
+    // { name: 'Editorial team', avenue: '', members: [
+    //   { name: 'Rtr. Tamizharasu K', role: 'Director' },
 
-      { name: 'Rtr. Tinu Aakash', role: 'Associate' },
+    //   { name: 'Rtr. Tinu Aakash', role: 'Associate' },
 
-      { name: 'Rtr. Narendhiran', role: 'Associate' },
+    //   { name: 'Rtr. Narendhiran', role: 'Associate' },
 
-      { name: 'Rtr. Sudharsan S', role: 'Associate' }
-    ]}
+    //   { name: 'Rtr. Sudharsan S', role: 'Associate' }
+    // ]}
   ]
 };
