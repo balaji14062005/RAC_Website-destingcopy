@@ -59,7 +59,7 @@ window.MEMBERS = {
     // },
 
      { name: 'Rtr. Mahalakshmi A', role: 'Treasurer',
-      img: "Rtr. Mahalakshmi.A.png",
+      img: "members/Rtr. Mahalakshmi.A.png",
       linkedin: 'https://www.linkedin.com/in/mahalakshmi-a-288074403/',
       instagram: 'https://www.instagram.com/_maha_me_',
       phone: '+91  63836 22902'
@@ -129,7 +129,7 @@ window.MEMBERS = {
         phone: '+91 72007 95541' },
 
       { name: 'Rtr. Sri Durga K', role: 'Associate',
-        img: "Rtr.Sri Durga.jpg",
+        img: "members/Rtr.Sri Durga.jpg",
         linkedin: 'https://www.linkedin.com/in/sri-durga-kanniyappan-32053536b',
         instagram: 'https://www.instagram.com/srij_23',
         phone: '+91 63811 64924' }
