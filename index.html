@@ -137,15 +137,6 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 .box.av{background:var(--av)}.box.av,.box.av *{color:var(--on)}
 .tname{font-size:var(--s1);margin-top:var(--s1);padding-left:12px;border-left:6px solid var(--av,var(--gold))}
 .tname+.grid{margin-top:var(--s0)}
-/* Brick-wall gallery */
-.wall{margin-top:var(--s1);overflow:hidden;display:grid;gap:8px}
-.track{display:flex;width:max-content;animation:slide 60s linear infinite}
-.row:nth-child(2) .track{animation-direction:reverse}
-.wall .ph{width:clamp(160px,24vw,280px);margin-right:8px;flex:none}
-.row:nth-child(2) .ph:first-child{margin-left:0}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.row:nth-child(2){position:relative;left:calc(clamp(160px,24vw,280px) / -2);width:calc(100% + clamp(160px,24vw,280px))}
-@media(prefers-reduced-motion:reduce){.track{animation:none}.row{overflow-x:auto}}
 /* Story, card logos, group photo frame */
 .story,.story .w{font-weight:900}.story .w,.story .w.on{color:var(--text)}.story .w.k,.story .w.on.k{color:var(--cran)}
 .clogo{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;margin:var(--s0) auto 0}
@@ -156,10 +147,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 .hero h1,.hero p,.hero .cap,.hero .stats{text-shadow:0 2px 12px rgba(0,0,0,.75)}
 
 /* ===== Enhancements: clear photos on every screen, frame, member cards, lightbox ===== */
-.wall{--tile:clamp(220px,28vw,320px)}
-.wall .ph{width:var(--tile)}
-.row:nth-child(2){left:calc(var(--tile) / -2);width:calc(100% + var(--tile))}
-.card .ph img,.wall .ph img{object-position:center 30%}
+.card .ph img,.strip .ph img{object-position:center 30%}
 @media(max-width:620px){.card .ph{aspect-ratio:4/3}}
 /* Pop-up photos keep their natural shape (never cropped) */
 .shots{display:block;columns:200px 2;column-gap:10px}
@@ -167,7 +155,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 .shots .ph:not(.ok){display:flex;aspect-ratio:4/3}
 .shots .ph.ok{background:none}
 .shots .ph img{position:static;width:100%;height:auto;object-fit:contain}
-.shots .ph.ok,.wall .ph.ok{cursor:zoom-in}
+.shots .ph.ok,.strip .ph.ok,.tro .ph.ok{cursor:zoom-in}
 /* Group photo picture frame */
 .frame{position:relative;width:fit-content;max-width:min(100%,1000px);margin:0 auto var(--s2);padding:clamp(10px,2.6vw,28px);border:0;border-radius:10px;background:linear-gradient(135deg,#17458f,#0c1b3d 55%,#0e387a);box-shadow:0 30px 60px -28px rgba(12,27,61,.7),inset 0 0 0 1px rgba(255,255,255,.18)}
 .frame::before{content:"";position:absolute;inset:clamp(5px,1.3vw,13px);border:2px solid var(--gold);border-radius:4px;pointer-events:none}
@@ -252,6 +240,17 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   .people{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
   .dl dd,.dlg>p{max-width:none}
 }
+/* Moments strip */
+.strip{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:var(--s1);padding-bottom:12px;scrollbar-width:thin}
+.strip.drag{scroll-snap-type:none;cursor:grabbing}
+.strip .ph{flex:0 0 min(82%,460px);aspect-ratio:4/3;border-radius:22px;scroll-snap-align:start}
+/* Trophy shelf */
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:var(--s1)}
+.tro{padding:10px 10px 14px;border-radius:22px;background:#fff;box-shadow:0 1px 0 var(--line);border-bottom:4px solid var(--gold)}
+.tro .ph{aspect-ratio:1;border-radius:16px;margin-bottom:10px}
+.tro b{display:block;line-height:1.2;color:var(--deep)}
+.tro span{font-size:var(--sm);color:var(--mute)}
+@media(min-width:900px){.shelf{grid-template-columns:repeat(4,1fr)}.tro:first-child{grid-area:span 2/span 2}}
 </style>
 </head>
 <body>
@@ -260,7 +259,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   <a class="brand" href="#home"><img src="rotaract-logo.jpg" alt=""><span>Rotaract Club of Agni College of Technology</span></a>
   <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   <div id="menu">
-    <a href="#about">About</a><a href="#avenues">Avenues</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a class="join" href="#joinus">Join us</a>
+    <a href="#about">About</a><a href="#avenues">Avenues</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a class="join" href="#joinus">Join us</a>
   </div>
 </div></nav>
 
@@ -313,9 +312,14 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   <div class="grid pgrid" id="pgrid"></div>
 </div></section>
 
+<section class="ch soft" id="awards"><div class="wrap">
+  <h2>Awards and shields.</h2>
+  <div class="shelf" id="trophies"></div>
+</div></section>
+
 <section class="ch" id="gallery"><div class="wrap">
   <h2>Moments that inspire.</h2>
-  <div class="wall" id="gal"></div>
+  <div class="strip" id="gal" tabindex="0" aria-label="Club photos, swipe sideways"></div>
 </div></section>
 
 <section class="ch soft" id="team"><div class="wrap">
@@ -360,9 +364,6 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 
 <script src="events.js"></script>
 <script src="members.js"></script>
-<script src="gallery.js"></script>
-<script src="highlights.js"></script>
-<script src="showcase.js"></script>
 <script>
 (function(){
 var US='Rotaract Club of Agni College of Technology';
@@ -410,12 +411,25 @@ g.addEventListener('click',function(e){
 d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-x'))d.close()});
 d.addEventListener('close',function(){document.body.classList.remove('lock')});
 
-/* Gallery, parent club */
-var n=[];for(var i=1;i<=15;i++)n.push(i);
-for(i=14;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=n[i];n[i]=n[j];n[j]=x}
-var wall=document.getElementById('gal');
-wall.innerHTML=[0,1,2].map(function(r){var h=n.slice(r*5,r*5+5).map(function(v){return slot('gallery_'+v,'Club moment')}).join('');return '<div class="row"><div class="track">'+h+h+h+h+'</div></div>'}).join('');
-wall.querySelectorAll('.ph').forEach(load);
+/* Awards: edit this list. Photos go in Images/award_1.jpg, award_2.jpg ... (first one is shown big) */
+var AWARDS=[
+ ['Award name','RYLA · Year'],
+ ['Shield name','Event · Year'],
+ ['Award name','Event · Year'],
+ ['Award name','Event · Year'],
+ ['Award name','Event · Year']
+];
+document.getElementById('trophies').innerHTML=AWARDS.map(function(a,i){return '<article class="tro">'+slot('award_'+(i+1),a[0]+', '+a[1])+'<b>'+a[0]+'</b><span>'+a[1]+'</span></article>'}).join('');
+
+/* Moments: photos Images/gallery_1 ... gallery_15, loaded only when near the screen */
+var wall=document.getElementById('gal'),h='';
+for(var i=1;i<=15;i++)h+=slot('gallery_'+i,'Club moment '+i);
+wall.innerHTML=h;
+var dx0=null,sx=0,moved=false;
+wall.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){dx0=e.clientX;sx=wall.scrollLeft;moved=false;e.preventDefault()}});
+addEventListener('pointermove',function(e){if(dx0===null)return;var k=e.clientX-dx0;if(Math.abs(k)>5){moved=true;wall.classList.add('drag')}wall.scrollLeft=sx-k});
+addEventListener('pointerup',function(){dx0=null;wall.classList.remove('drag')});
+wall.addEventListener('click',function(e){if(moved){e.stopPropagation();moved=false}},true);
 
 /* ===================== TEAM (data lives in members.js) =====================
    To add, remove or change a member, edit members.js only. Nothing here needs to change. */
@@ -456,9 +470,9 @@ function lstep(k){if(ls.length>1){lx=(lx+k+ls.length)%ls.length;lshow()}}
 document.addEventListener('click',function(e){
  var fr=e.target.closest('.frame .mat');
  if(fr){var im=fr.querySelector('img');if(im)lopen([im],0);return}
- var f=e.target.closest('#gal .ph.ok,.shots .ph.ok');if(!f)return;
+ var f=e.target.closest('#gal .ph.ok,#trophies .ph.ok,.shots .ph.ok');if(!f)return;
  var seen={},list=[];
- [].forEach.call(f.closest('#gal,.shots').querySelectorAll('.ph.ok img'),function(p){if(!seen[p.src]){seen[p.src]=1;list.push(p)}});
+ [].forEach.call(f.closest('#gal,#trophies,.shots').querySelectorAll('.ph.ok img'),function(p){if(!seen[p.src]){seen[p.src]=1;list.push(p)}});
  lopen(list,list.map(function(p){return p.src}).indexOf(f.querySelector('img').src));
 });
 lb.addEventListener('click',function(e){var t=e.target;if(t===lb||t.hasAttribute('data-c'))lb.close();else if(t.hasAttribute('data-p'))lstep(-1);else if(t.hasAttribute('data-n'))lstep(1)});
