@@ -421,15 +421,6 @@ var AWARDS=[
 ];
 document.getElementById('trophies').innerHTML=AWARDS.map(function(a,i){return '<article class="tro">'+slot('award_'+(i+1),a[0]+', '+a[1])+'<b>'+a[0]+'</b><span>'+a[1]+'</span></article>'}).join('');
 
-/* Moments: photos Images/gallery_1 ... gallery_15, loaded only when near the screen */
-var wall=document.getElementById('gal'),h='';
-for(var i=1;i<=15;i++)h+=slot('gallery_'+i,'Club moment '+i);
-wall.innerHTML=h;
-var dx0=null,sx=0,moved=false;
-wall.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){dx0=e.clientX;sx=wall.scrollLeft;moved=false;e.preventDefault()}});
-addEventListener('pointermove',function(e){if(dx0===null)return;var k=e.clientX-dx0;if(Math.abs(k)>5){moved=true;wall.classList.add('drag')}wall.scrollLeft=sx-k});
-addEventListener('pointerup',function(){dx0=null;wall.classList.remove('drag')});
-wall.addEventListener('click',function(e){if(moved){e.stopPropagation();moved=false}},true);
 
 /* ===================== TEAM (data lives in members.js) =====================
    To add, remove or change a member, edit members.js only. Nothing here needs to change. */
@@ -496,5 +487,6 @@ function paint(){var r=el.getBoundingClientRect(),vh=innerHeight,p=rm?1:Math.min
 addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
 })();
 </script>
+<script src="moments.js"></script>
 </body>
 </html>
