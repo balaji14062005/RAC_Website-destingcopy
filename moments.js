@@ -1,118 +1,129 @@
-/* Moments: one sliding row, random order on every visit.
-   Photos: Images/gallery_1 ... gallery_15 (jpg, jpeg, png or webp). */
-(function () {
-  var TOTAL = 15;          // raise this when you add more photos
-  var SPEED = 45;          // pixels per second
-  var CAPTIONS = {};       // optional, e.g. {1: 'Blood drive', 4: 'Diwali visit'}
+/* ===== Moments slideshow =====
+   TO ADD A PHOTO: put it in the Images folder, then add one line below.
+   TO REMOVE ONE: delete its line. Names are case sensitive (.jpg is not .JPG). */
+var PHOTOS = [
+  ['gallery_1.JPG', 'Title of the event', 'Short summary and details'],   // [file name, title, summary]
+  ['gallery_2.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_3.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_4.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_5.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_6.JPG', 'Title of the event', 'Short summary and details'],
+  ['gallery_7.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_8.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_9.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_10.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_11.jpg', 'Title of the event', 'Short summary and details'],
+  ['gallery_12.jpeg', 'Title of the event', 'Short summary and details'],
+  ['gallery_13.jpeg', 'Title of the event', 'Short summary and details'],
+  ['gallery_14.JPG', 'Title of the event', 'Short summary and details'],
+  ['gallery_15.jpg', 'Title of the event', 'Short summary and details'],
+];
+var SECONDS = 4;       // time each photo stays
+var RANDOM = true;     // false = show in the order above
 
+/* Mac-style arrow cursor on the whole page (delete this block to undo) */
+(function () {
+  var arrow = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="28" viewBox="0 0 20 28"><path d="M2 2v20l5-4.6 3.4 8 3.8-1.6-3.4-7.8H18z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var c = document.createElement('style');
+  c.textContent = '*,*::before,*::after{cursor:url("data:image/svg+xml,' + encodeURIComponent(arrow) + '") 2 2,default!important}';
+  document.head.appendChild(c);
+})();
+
+(function () {
   var old = document.getElementById('gal');
-  if (!old) return;
+  if (!old || !PHOTOS.length) return;
   var box = document.createElement('div');
   box.id = 'gal';
   old.replaceWith(box);
 
   var css = document.createElement('style');
   css.textContent =
-    '#gal{margin-top:var(--s1)}' +
-    '.mrow{display:flex;overflow-x:auto;scrollbar-width:none;padding-block:8px;cursor:grab}' +
-    '.mrow::-webkit-scrollbar{display:none}' +
-    '.mc{flex:none;width:clamp(230px,30vw,420px);margin-right:var(--gap);position:relative;border-radius:28px;overflow:hidden;transition:transform .4s}' +
-    '.mc:hover,.mc:focus-visible{transform:scale(1.02)}' +
-    '.mc .ph{aspect-ratio:4/5;border-radius:0;cursor:zoom-in}' +
-    '.mc p{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;color:#fff;font-weight:800;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.7))}' +
-    '.mc p:empty{display:none}' +
-    '.mbar{display:flex;justify-content:flex-end;gap:10px;margin-top:var(--s0)}' +
-    '.mbar button{min-width:44px;height:44px;padding:0 18px;border-radius:999px;background:var(--paper);font-weight:800;text-align:center}' +
-    '@media(prefers-reduced-motion:reduce){.mc{transition:none}}';
+    '#gal{margin:var(--s1) auto 0;max-width:960px;border-radius:24px;overflow:hidden;background:#0c1b3d}' +
+    '.sv{position:relative;height:clamp(300px,42vw,460px);overflow:hidden;touch-action:pan-y}' +
+    '.sl{position:absolute;inset:0;visibility:hidden;background:#0c1b3d}' +
+    '.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}' +
+    '.sl div{position:absolute;left:0;right:0;bottom:0;padding:80px clamp(18px,4vw,44px) 22px;color:#fff;background:linear-gradient(transparent,rgba(12,27,61,.92))}' +
+    '.sl h3{color:#fff;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.6rem)}' +
+    '.sl p{font-size:var(--sm);margin-top:8px;max-width:40em;line-height:1.45}' +
+    '.sbar{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;background:#08122b;border-top:1px solid #8fa3c9}' +
+    '.sbar button{width:42px;height:42px;border-radius:50%;background:#fff;color:#0c1b3d;font-weight:800;font-size:20px;display:grid;place-items:center}';
   document.head.appendChild(css);
 
-  // Find which photos exist
-  function find(n) {
-    var ext = ['jpg', 'jpeg', 'JPG', 'JPEG', 'png', 'PNG', 'webp'];
-    return new Promise(function (done) {
-      (function next(i) {
-        if (i >= ext.length) return done(null);
-        var im = new Image();
-        im.onload = function () { done({ src: im.src, cap: CAPTIONS[n] || '' }); };
-        im.onerror = function () { next(i + 1); };
-        im.src = 'Images/gallery_' + n + '.' + ext[i];
-      })(0);
-    });
+  var pics = PHOTOS.slice();
+  if (RANDOM) for (var k = pics.length - 1; k > 0; k--) {
+    var j = Math.floor(Math.random() * (k + 1)), t = pics[k];
+    pics[k] = pics[j]; pics[j] = t;
   }
 
-  var jobs = [];
-  for (var n = 1; n <= TOTAL; n++) jobs.push(find(n));
+  box.innerHTML = '<div class="sv"></div><div class="sbar"><button aria-label="Previous photo">‹</button><button></button><button aria-label="Next photo">›</button></div>';
+  var view = box.firstChild, btn = box.querySelectorAll('button');
 
-  Promise.all(jobs).then(function (all) {
-    var pics = all.filter(Boolean);
-    if (!pics.length) { box.textContent = 'Photos coming soon.'; return; }
-
-    // Random order (Fisher-Yates shuffle)
-    for (var i = pics.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = pics[i]; pics[i] = pics[j]; pics[j] = t;
-    }
-
-    var row = document.createElement('div');
-    row.className = 'mrow';
-    box.appendChild(row);
-
-    function card(p) {
-      var c = document.createElement('div');
-      c.className = 'mc';
-      c.tabIndex = 0;
-      c.innerHTML = '<figure class="ph ok" data-done="1"><img alt=""></figure><p></p>';
-      c.querySelector('img').src = p.src;
-      c.querySelector('p').textContent = p.cap;
-      c.querySelector('img').alt = p.cap || 'Club moment';
-      c.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') c.querySelector('.ph').click();
-      });
-      row.appendChild(c);
-    }
-
-    // Repeat the set until it is wider than the screen, then double it for a seamless loop
-    var set = pics.slice();
-    while (set.length < 8) set = set.concat(pics);
-    set.concat(set).forEach(card);
-
-    var bar = document.createElement('div');
-    bar.className = 'mbar';
-    bar.innerHTML = '<button aria-label="Previous photos">‹</button><button>Pause</button><button aria-label="Next photos">›</button>';
-    box.appendChild(bar);
-    var btn = bar.children;
-
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var paused = still, hover = false, holdUntil = 0, x = 0, last = 0;
-    if (still) btn[1].textContent = 'Play';
-
-    function hold() { holdUntil = performance.now() + 2500; }
-    function step(dir) { hold(); row.scrollBy({ left: dir * row.children[0].offsetWidth, behavior: 'smooth' }); }
-    btn[0].onclick = function () {
-      var half = row.scrollWidth / 2;
-      if (row.scrollLeft < row.children[0].offsetWidth) row.scrollLeft += half;
-      step(-1);
-    };
-    btn[1].onclick = function () { paused = !paused; btn[1].textContent = paused ? 'Play' : 'Pause'; };
-    btn[2].onclick = function () { step(1); };
-
-    row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
-    row.addEventListener('pointerleave', function () { hover = false; });
-    ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(function (ev) {
-      row.addEventListener(ev, hold, { passive: true });
-    });
-
-    // Photos travel from right to left
-    function tick(now) {
-      var dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      var half = row.scrollWidth / 2;
-      var busy = paused || hover || now < holdUntil || row.querySelector(':focus-visible') || document.querySelector('dialog[open]');
-      if (busy) x = row.scrollLeft;
-      else { x += SPEED * dt; row.scrollLeft = x; }
-      if (row.scrollLeft >= half) { row.scrollLeft -= half; x -= half; }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+  var slides = pics.map(function (p) {
+    var s = document.createElement('div');
+    s.className = 'sl';
+    s.innerHTML = '<img><div><h3></h3><p></p></div>';
+    s.querySelector('h3').textContent = p[1] || '';
+    s.querySelector('p').textContent = p[2] || '';
+    s.firstChild.alt = p[1] || 'Club moment';
+    view.appendChild(s);
+    return s;
   });
+
+  var n = slides.length, at = 0, timer, hover = false, seen = false;
+  var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Load only the current photo and its neighbours, to save mobile data
+  function load(i) {
+    i = (i + n) % n;
+    var img = slides[i].querySelectorAll('img');
+    if (!img[0].getAttribute('src')) img[0].src = encodeURI('Images/' + pics[i][0]);
+  }
+  function place(s, x, move) {
+    s.style.transition = move ? 'transform .8s ease' : 'none';
+    s.style.transform = 'translateX(' + x + '%)';
+  }
+  function show(i) {
+    at = i;
+    if (seen) { load(i); load(i + 1); load(i - 1); }
+  }
+  // dir 1: new photo comes in from the right
+  function go(dir) {
+    if (n < 2) return;
+    var out = slides[at];
+    show((at + dir + n) % n);
+    var inn = slides[at];
+    slides.forEach(function (s) { s.style.visibility = s === out || s === inn ? 'visible' : 'hidden'; });
+    place(inn, dir * 100, false);
+    inn.offsetWidth;
+    place(inn, 0, true);
+    place(out, -dir * 100, true);
+  }
+  function restart() {
+    clearInterval(timer);
+    btn[1].textContent = paused ? '▶' : '❚❚';
+    btn[1].setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    timer = setInterval(function () {
+      if (!paused && !hover && seen && !document.hidden && !document.querySelector('dialog[open]')) go(1);
+    }, SECONDS * 1000);
+  }
+
+  btn[0].onclick = function () { go(-1); restart(); };
+  btn[2].onclick = function () { go(1); restart(); };
+  btn[1].onclick = function () { paused = !paused; restart(); };
+  view.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  view.addEventListener('pointerleave', function () { hover = false; });
+  var sx = 0;
+  view.addEventListener('touchstart', function (e) { sx = e.changedTouches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', function (e) {
+    var d = e.changedTouches[0].clientX - sx;
+    if (Math.abs(d) > 40) { go(d < 0 ? 1 : -1); restart(); }
+  }, { passive: true });
+
+  slides[0].style.visibility = 'visible';
+  show(0);
+  new IntersectionObserver(function (es) {
+    seen = es[0].isIntersecting;
+    if (seen) show(at);
+  }, { rootMargin: '300px' }).observe(box);
+  restart();
 })();
